@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Sekolah - Company Profile</title>
+    <link rel="stylesheet" href="assets/css/public.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="public-navbar">
+        <div class="container nav-inner">
+            <a href="#beranda" class="brand">
+                <div class="brand-icon" id="navBrandIcon"><i class="fas fa-school"></i></div>
+                <span id="navSchoolName">Company Profile Sekolah</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#pengumuman">Pengumuman</a></li>
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#berita">Berita</a></li>
+                <li><a href="#guru">Guru</a></li>
+                <li><a href="#prestasi">Prestasi</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-primary" id="navAdminBtn"><i class="fas fa-user-shield"></i> Login Admin</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Beranda -->
+    <section class="hero" id="beranda">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-pill">
+                    <i class="fas fa-id-card"></i> NPSN: <span id="heroNpsn">-</span>
+                </div>
+                <h1 id="heroSchoolName">Company Profile Sekolah</h1>
+                <p id="heroDescription">Sekolah berwawasan global dengan mengedepankan teknologi dan akhlak mulia.</p>
+                <div class="hero-cta">
+                    <a href="#profil" class="btn btn-light"><i class="fas fa-building"></i> Profil Sekolah</a>
+                    <a href="#berita" class="btn btn-outline-light"><i class="fas fa-newspaper"></i> Berita Terbaru</a>
+                </div>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat-card">
+                    <span>Tenaga Pendidik</span>
+                    <strong id="pubTotalGuru">0</strong>
+                </div>
+                <div class="hero-stat-card">
+                    <span>Siswa Terdaftar</span>
+                    <strong id="pubTotalSiswa">0</strong>
+                </div>
+                <div class="hero-stat-card">
+                    <span>Berita Terbit</span>
+                    <strong id="pubTotalBerita">0</strong>
+                </div>
+                <div class="hero-stat-card">
+                    <span>Total Prestasi</span>
+                    <strong id="pubTotalPrestasi">0</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pengumuman -->
+    <section class="section" id="pengumuman">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Pengumuman Terbaru</h2>
+                    <p class="section-subtitle">Informasi resmi untuk siswa, orang tua, dan warga sekolah</p>
+                </div>
+            </div>
+            <div class="grid-2" id="pubPengumumanList"></div>
+        </div>
+    </section>
+
+    <!-- Profil & Visi Misi -->
+    <section class="section section-alt" id="profil">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Profil Sekolah</h2>
+                    <p class="section-subtitle">Identitas resmi, visi, dan misi sekolah</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Informasi Umum</h3>
+                    <ul class="info-list">
+                        <li><i class="fas fa-user-tie"></i><div><strong>Kepala Sekolah:</strong> <span id="pubKepsek">-</span></div></li>
+                        <li><i class="fas fa-hashtag"></i><div><strong>NPSN:</strong> <span id="pubNpsn">-</span></div></li>
+                        <li><i class="fas fa-map-marker-alt"></i><div><strong>Alamat:</strong> <span id="pubAlamat">-</span></div></li>
+                        <li><i class="fas fa-envelope"></i><div><strong>Email:</strong> <span id="pubEmail">-</span></div></li>
+                        <li><i class="fas fa-phone"></i><div><strong>Telepon:</strong> <span id="pubTelepon">-</span></div></li>
+                        <li><i class="fas fa-globe"></i><div><strong>Website:</strong> <span id="pubWebsite">-</span></div></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 0.75rem;">Visi</h3>
+                    <p class="visi-misi-box" id="pubVisi" style="margin-bottom: 1.5rem;">-</p>
+                    <h3 style="margin-bottom: 0.5rem;">Misi</h3>
+                    <p class="visi-misi-box" id="pubMisi">-</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Berita -->
+    <section class="section" id="berita">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Berita Sekolah</h2>
+                    <p class="section-subtitle">Liputan kegiatan, akademik, dan informasi terkini</p>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-pills" id="beritaCategoryFilters">
+                    <button class="btn btn-outline active" data-category="Semua">Semua</button>
+                    <button class="btn btn-outline" data-category="Akademik">Akademik</button>
+                    <button class="btn btn-outline" data-category="Prestasi">Prestasi</button>
+                    <button class="btn btn-outline" data-category="Pengumuman">Pengumuman</button>
+                    <button class="btn btn-outline" data-category="Event">Event</button>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="pubSearchBerita" placeholder="Cari berita...">
+                </div>
+            </div>
+
+            <div class="grid-3" id="pubBeritaList"></div>
+        </div>
+    </section>
+
+    <!-- Direktori Guru -->
+    <section class="section section-alt" id="guru">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Daftar Guru</h2>
+                    <p class="section-subtitle">Tenaga pengajar aktif di lingkungan sekolah</p>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="pubSearchGuru" placeholder="Cari nama atau mapel...">
+                </div>
+            </div>
+
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nama Guru</th>
+                                <th>Mata Pelajaran</th>
+                                <th>Jabatan</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pubGuruBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prestasi -->
+    <section class="section" id="prestasi">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Prestasi Sekolah</h2>
+                    <p class="section-subtitle">Pencapaian siswa dan sekolah di berbagai tingkat</p>
+                </div>
+            </div>
+            <div class="grid-2" id="pubPrestasiList"></div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section class="section section-alt" id="galeri">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Galeri Kegiatan</h2>
+                    <p class="section-subtitle">Dokumentasi momen dan aktivitas sekolah</p>
+                </div>
+            </div>
+            <div class="grid-3" id="pubGaleriList"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="public-footer">
+        <div class="container footer-inner">
+            <div>
+                <h3 id="footerSchoolName">Company Profile Sekolah</h3>
+                <p id="footerAddress">-</p>
+            </div>
+            <a href="login.html" class="btn btn-primary"><i class="fas fa-lock"></i> Masuk Panel Admin</a>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Berita -->
+    <div class="modal-overlay" id="beritaDetailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalBeritaTitle">Detail Berita</h3>
+                <button class="close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p id="modalBeritaMeta" style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;"></p>
+                <div id="modalBeritaImgWrap"></div>
+                <p id="modalBeritaBody" style="white-space: pre-line;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Preview Galeri -->
+    <div class="modal-overlay" id="galeriPreviewModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalGaleriTitle">Galeri</h3>
+                <button class="close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <img id="modalGaleriImg" src="" alt="" style="width: 100%; border-radius: 8px; margin-bottom: 0.75rem;">
+                <p id="modalGaleriDate" style="color: var(--text-muted); font-size: 0.9rem;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/public.js"></script>
+</body>
+</html>
